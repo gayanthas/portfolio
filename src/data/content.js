@@ -1,4 +1,4 @@
-export const site = { brand: 'gayantha.dev', name: 'Gayantha', email: 'gayantha.jr@gmail.com' };
+export const site = {  name: 'Gayantha', email: 'gayantha.jr@gmail.com' };
 export const nav = [
   { id: 'about', label: 'About' },
   { id: 'skills', label: 'Skills' },

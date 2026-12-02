@@ -19,11 +19,33 @@ export default function ContactForm() {
     catch { setStatus('Could not send. Please try again or use the email link above.'); }
     finally { setBusy(false); }
   }
-  return <form className="contact-form flex flex-col gap-3" onSubmit={submit}>
-    <label>Name<input name="from_name" required maxLength={100} autoComplete="name" /></label>
-    <label>Email<input name="reply_to" type="email" required maxLength={254} autoComplete="email" /></label>
-    <label>Message<textarea name="message" required maxLength={3000} rows={5} /></label>
-    <button className="pill" disabled={busy}>{busy ? 'Sending…' : service && template && publicKey ? 'Send message' : 'Open email app'}</button>
-    <p role="status">{status}</p>
-  </form>;
+  return <div className="flex flex-col items-center gap-6">
+
+    <p className="text-xl text-center">
+      Feel free to connect with me!
+    </p>
+
+    <div className="flex flex-wrap justify-center gap-4">
+
+      <a className="pill"
+         href="mailto:dwd@gmail.com">
+        Email
+      </a>
+
+      <a className="pill"
+         href="https://www.linkedin.com/in/sad/"
+         target="_blank"
+         rel="noopener noreferrer">
+        LinkedIn
+      </a>
+
+      <a className="pill"
+         href="https://github.com/ds"
+         target="_blank"
+         rel="noopener noreferrer">
+        GitHub
+      </a>
+
+    </div>
+  </div>;
 }
