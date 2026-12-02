@@ -1,0 +1,8 @@
+:root{
+  --bg:#fff; --ink:#17143a; --shadow:#000;
+  --sun:#ffd84d; --mint:#7ee8c4; --sky:#8ec5ff; --pink:#ff6b8b; --cream:#fff3c4;
+  --font-display:"Gochi Hand","Comic Sans MS",cursive;
+  --font-body:"Patrick Hand","Comic Sans MS",cursive;
+  --bounce:cubic-bezier(.3,1.7,.5,1);
+  color-scheme:light;
+}

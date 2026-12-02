@@ -1,0 +1,75 @@
+/* header */
+.site-header{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+  padding:14px 0;background:rgba(255,255,255,.88);backdrop-filter:blur(8px)}
+.site-header nav{display:flex;gap:8px;flex-wrap:wrap}
+.logo{font-family:var(--font-display);font-size:1.8rem;text-decoration:none}
+.pill{display:inline-block;border:3px solid var(--ink);border-radius:999px;padding:2px 16px;text-decoration:none;background:transparent;
+  box-shadow:3px 3px 0 var(--shadow);transition:transform .15s,background .15s,color .15s}
+.pill:hover{transform:translate(-2px,-2px) rotate(-2deg);background:#3a3a3a;color:#fff}
+.pill.is-active{background:#3a3a3a;color:#fff}
+
+/* name + photo */
+.name{padding:36px 0 24px}
+.tag-name{display:flex;align-items:center;justify-content:space-between;gap:24px;animation:tagpop .7s var(--bounce) both}
+.tag-text{flex:1;min-width:0}
+.tag-name .top{font-family:var(--font-display);font-size:clamp(1.3rem,4.5vw,2rem);letter-spacing:.02em;margin-bottom:6px}
+.tag-name .who{font-family:"Fredoka","Patrick Hand",sans-serif;font-weight:700;margin:0;text-align:left;font-size:clamp(2.4rem,8vw,5rem);overflow-wrap:anywhere}
+.photo{flex-shrink:0;width:min(36vw,500px);aspect-ratio:1;margin:0;border:1px solid var(--ink);border-radius:22px;background:var(--sun);
+  box-shadow:8px 8px 0 #000;overflow:hidden;display:grid;place-items:center;font-size:4.5rem}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+@keyframes tagpop{from{opacity:0;transform:translateY(20px) scale(.95)}to{opacity:1;transform:none}}
+
+/* hero */
+
+/* work */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.filter,.stack button{font:inherit;color:var(--ink);background:transparent;border:3px solid var(--ink);border-radius:999px;padding:0 18px;cursor:pointer;
+  box-shadow:3px 3px 0 var(--shadow);transition:transform .15s,background .15s,color .15s}
+.filter:hover,.stack button:hover{transform:translate(-2px,-2px)}
+.filter:active,.stack button:active{transform:translate(2px,2px);box-shadow:none}
+.filter[aria-pressed=true]{background:var(--sun)}
+.stack button[aria-pressed=true]{background:var(--mint)}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.card{position:relative;display:block;min-height:210px;padding:22px;border:3px solid var(--ink);border-radius:22px;background:transparent;
+  box-shadow:6px 6px 0 var(--shadow);text-decoration:none;transition:transform .2s var(--bounce),box-shadow .2s,background .25s,opacity .5s}
+.card:hover,.card:focus-visible{transform:translate(-3px,-3px) rotate(-1deg);box-shadow:10px 10px 0 var(--shadow)}
+.c-sun:hover{background:var(--sun)}.c-mint:hover{background:var(--mint)}.c-pink:hover{background:var(--pink)}.c-sky:hover{background:var(--sky)}
+.card h3{font-size:2rem;margin-bottom:8px}
+.card p{margin:0 0 14px;max-width:32ch}
+.card.big{grid-column:span 4}.card.sm{grid-column:span 2}
+.tag{font-size:1rem;border:2px solid var(--ink);border-radius:999px;padding:0 10px;margin-right:6px}
+.go{position:absolute;right:18px;bottom:14px;font-family:var(--font-display);font-size:1.5rem;display:inline-flex;align-items:center;gap:2px;transition:transform .2s}
+.card:hover .go{transform:translate(3px,-3px)}
+
+/* about */
+
+/* contact */
+.contact{text-align:center;padding:80px 0 60px}
+.contact h2{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:700;font-size:clamp(2.6rem,8vw,4.5rem);margin-bottom:4px}
+.contact-sub{font-family:var(--font-display);font-size:1.7rem;margin:0 0 40px;opacity:.8}
+.socials{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;list-style:none;margin:0;padding:0}
+.social{display:inline-flex;align-items:center;gap:10px;padding:8px 22px;border:1px solid #e3e3e3;border-radius:999px;background:#fff;color:var(--ink);
+  text-decoration:none;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:1.1rem;box-shadow:0 4px 10px rgba(0,0,0,.12);
+  transition:transform .2s var(--bounce),box-shadow .2s}
+.social:hover{transform:translateY(-3px);box-shadow:0 8px 16px rgba(0,0,0,.16)}
+.social svg{width:26px;height:26px}
+
+/* responsive */
+@media (max-width:900px){.card.big{grid-column:span 6}.card.sm{grid-column:span 3}}
+@media (max-width:760px){
+  .grid,.about{grid-template-columns:1fr}
+  .card.big,.card.sm{grid-column:auto}
+  .site-header{justify-content:center}
+}
+@media (max-width:560px){
+  .tag-name{flex-direction:column;align-items:flex-start}
+  .photo{width:100%;max-width:320px;align-self:center}
+}
+
+.about-text{max-width:60ch;margin:0}
+.empty{border:3px dashed var(--ink);border-radius:22px;padding:40px 20px;text-align:center;margin:0}
+.skills{justify-content:flex-start}
+.skill{cursor:default;transition:transform .2s var(--bounce)}
+.skill:hover{transform:translateY(-3px) rotate(-2deg)}
+
+.hero-role{margin:12px 0 22px;font-family:system-ui,sans-serif;font-size:1.1rem}.contact-form{max-width:540px;margin:32px auto 0;text-align:left}.contact-form label{display:flex;flex-direction:column;gap:4px}.contact-form input,.contact-form textarea{font:inherit;border:2px solid var(--ink);border-radius:12px;padding:8px 12px;background:var(--bg);color:var(--ink);width:100%}.contact-form button{font:inherit;cursor:pointer;align-self:flex-start}.contact-form p{margin:0}.contact-form button:disabled{opacity:.6;cursor:wait}@media(max-width:760px){html{scroll-padding-top:150px}.site-header nav{justify-content:center}}
